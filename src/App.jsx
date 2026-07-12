@@ -194,12 +194,15 @@ export default function App() {
     
     // 2. Pecah jawaban asli menjadi array kata
     const nameParts = cleanCorrectAnswer.split(" ");
-
+    const answerParts = cleanUserAnswer.split(" ");
+    const reversedNameString = answerParts.toReversed().join(" ");    
+    
     // 3. Cek apakah ketikan user persis sama dengan nama lengkap, atau cocok utuh dengan salah satu nama
     const isCorrect = 
       cleanUserAnswer === cleanCorrectAnswer || 
-      nameParts.includes(cleanUserAnswer);
-    
+      nameParts.includes(cleanUserAnswer) || 
+      cleanCorrectAnswer === reversedNameString;     
+
     if (isCorrect) {
       const pointsEarned = 10 - (clueUsed * 2);
       setScore((prev) => prev + pointsEarned); 
